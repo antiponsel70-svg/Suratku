@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Surat Masuk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LOADING (KUCING & KELINCI) ===== -->
+  <div id="loading">
+    <span class="paw p1">🐾</span>
+    <span class="paw p2">🐾</span>
+    <span class="paw p3">🐾</span>
+    <span class="paw p4">🐾</span>
+
+    <div class="track">
+      <div class="runner rabbit-wrap"><span class="hopper">🐰</span></div>
+      <div class="runner cat-wrap"><span class="hopper cat">🐱</span></div>
+      <div class="ground"></div>
+    </div>
+
+    <h2>Kucing sedang mengejar kelinci...</h2>
+    <p class="load-sub">Memuat Sistem Surat Masuk</p>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <p id="percent">0%</p>
+  </div>
+
+  <!-- ===== LOGIN ===== -->
+  <div id="loginPage" class="hidden">
+    <form class="login-box" id="loginForm">
+      <div class="pets"><span class="pet-a">🐱</span><span class="logo">✉️</span><span class="pet-b">🐰</span></div>
+      <h1>Login</h1>
+      <p class="sub">Sistem Pengelolaan Surat Masuk</p>
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Masukkan username" required>
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Masukkan password" required>
+      <p id="loginError" class="error"></p>
+      <button type="submit" class="btn">Masuk</button>
+    </form>
+  </div>
+
+  <!-- ===== APLIKASI ===== -->
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <h2>✉️ SuratKu</h2>
+      <a href="#" class="menu active" data-page="dashboard">📊 Dashboard</a>
+      <a href="#" class="menu" data-page="surat">📥 Surat Masuk</a>
+      <a href="#" id="logoutBtn" class="menu logout">🚪 Logout</a>
+    </aside>
+
+    <main class="content">
+      <!-- Dashboard -->
+      <section id="page-dashboard">
+        <h1>Dashboard 🐱🐰</h1>
+        <div class="cards">
+          <div class="card c1"><span id="statTotal">0</span><p>Total Surat</p></div>
+          <div class="card c2"><span id="statBaru">0</span><p>Baru</p></div>
+          <div class="card c3"><span id="statProses">0</span><p>Diproses</p></div>
+          <div class="card c4"><span id="statSelesai">0</span><p>Selesai</p></div>
+        </div>
+
+        <div class="panel">
+          <h3>Grafik Status Surat</h3>
+          <div class="chart" id="chart"></div>
+        </div>
+
+        <div class="panel">
+          <h3>5 Surat Terbaru</h3>
+          <table>
+            <thead><tr><th>No. Surat</th><th>Pengirim</th><th>Perihal</th><th>Status</th></tr></thead>
+            <tbody id="recentBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Surat Masuk -->
+      <section id="page-surat" class="hidden">
+        <h1>Surat Masuk</h1>
+        <div class="toolbar">
+          <input type="text" id="search" placeholder="🔍 Cari nomor, pengirim, atau perihal...">
+          <button class="btn" id="addBtn">+ Tambah Surat</button>
+        </div>
+        <div class="panel">
+          <table>
+            <thead>
+              <tr><th>No. Surat</th><th>Tanggal</th><th>Pengirim</th><th>Perihal</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="suratBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== MODAL FORM ===== -->
+  <div id="modal" class="modal hidden">
+    <form class="modal-box" id="suratForm">
+      <h3 id="modalTitle">Tambah Surat</h3>
+      <input type="hidden" id="suratId">
+      <label>Nomor Surat</label>
+      <input type="text" id="nomor" required>
+      <label>Tanggal Diterima</label>
+      <input type="date" id="tanggal" required>
+      <label>Pengirim</label>
+      <input type="text" id="pengirim" required>
+      <label>Perihal</label>
+      <input type="text" id="perihal" required>
+      <label>Status</label>
+      <select id="status">
+        <option>Baru</option>
+        <option>Diproses</option>
+        <option>Selesai</option>
+      </select>
+      <div class="modal-actions">
+        <button type="button" class="btn gray" id="cancelBtn">Batal</button>
+        <button type="submit" class="btn">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
